@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibePool — Réseau Social à Revenus Partagés</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-panel: #111827;
+      --bg-card: rgba(23, 32, 51, 0.86);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --purple: #8b5cf6;
+      --purple-glow: rgba(139, 92, 246, 0.25);
+      --amber: #f59e0b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.16), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--purple));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px var(--purple-glow);
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: var(--bg-soft);
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    select option {
+      background: #111827;
+      color: #f8fafc;
+    }
+
+    button:hover, select:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 16px var(--emerald-glow);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 16px var(--purple-glow);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 7px 11px;
+      font-weight: 700;
+    }
+
+    .lang-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .pwa-banner {
+      margin-top: 14px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--emerald);
+    }
+
+    .stat-value.purple {
+      color: #c4b5fd;
+    }
+
+    .stat-value.amber {
+      color: #fcd34d;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .composer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      font-family: inherit;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .post-card.boosted-top {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .badge.vip {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+    }
+
+    .post-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .post-body {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .post-metrics {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .store-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price-tag {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 8px 0 4px;
+    }
+
+    .split-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .split-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .split-creator {
+      width: 55%;
+      background: var(--emerald);
+    }
+
+    .split-curator {
+      width: 20%;
+      background: var(--purple);
+    }
+
+    .split-platform {
+      width: 25%;
+      background: var(--amber);
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      gap: 4px;
+    }
+
+    .mobile-nav button {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav button.active {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      z-index: 50;
+      background: #0f172a;
+      border: 1px solid var(--emerald);
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-size: 0.88rem;
+      max-width: 340px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 24px;
+      }
+      .mobile-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">V</div>
+        <div>
+          <div class="brand-title">VibePool</div>
+          <div class="brand-sub" id="t-tagline">Créer &amp; Curer pour Gagner</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="lang-group">
+          <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+
+        <select id="currency-select" onchange="setCurrency(this.value)">
+          <option value="XAF">FCFA (XAF)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="NGN">NGN (₦)</option>
+        </select>
+
+        <button class="btn-purple" id="t-btn-install" onclick="openTab('app')">Installer l'App</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="pwa-banner">
+      <div>
+        <strong id="t-pwa-title">Application Web (PWA) prête pour mobile</strong>
+        <div style="font-size:0.84rem; color:var(--text-muted);" id="t-pwa-desc">
+          Ajoute VibePool sur ton écran d'accueil Android ou iPhone pour un accès rapide et fluide.
+        </div>
+      </div>
+      <button class="btn-primary" id="t-pwa-btn" onclick="openTab('app')">Guide d'installation</button>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label" id="t-stat-pool">Pool de Récompenses Actif</div>
+        <div class="stat-value" id="stat-pool-val"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="t-stat-wallet">Mon Solde (Créateur + Curateur)</div>
+        <div class="stat-value purple" id="stat-wallet-val"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="t-stat-boosts">Boosts Disponibles Aujourd'hui</div>
+        <div class="stat-value amber" id="stat-boosts-val"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="t-stat-platform">Revenu Net Plateforme (25% + Boutique)</div>
+        <div class="stat-value" id="stat-platform-val"></div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-btn-discover" onclick="openTab('discover')">À Découvrir</button>
+      <button class="tab-btn" id="tab-btn-trending" onclick="openTab('trending')">Tendances &amp; Viral</button>
+      <button class="tab-btn" id="tab-btn-store" onclick="openTab('store')">Boutique VibeStore</button>
+      <button class="tab-btn" id="tab-btn-economy" onclick="openTab('economy')">Répartition &amp; Gains</button>
+      <button class="tab-btn" id="tab-btn-app" onclick="openTab('app')">App Mobile</button>
+    </div>
+
+    <!-- ONGLET DECOUVERTE -->
+    <section id="sec-discover" class="section">
+      <div class="composer">
+        <h3 id="t-comp-title">Publier un nouveau contenu</h3>
+        <input id="post-title" type="text" placeholder="Titre accrocheur de ta publication..." style="margin-top:10px;" />
+        <div class="composer-row">
+          <textarea id="post-body" placeholder="Partage une idée, une vidéo courte, un son ou une découverte à faire monter..."></textarea>
+        </div>
+        <div class="composer-row" style="justify-content:space-between; align-items:center;">
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="t-comp-note">
+            Chaque publication alimente l'activité du pool et peut être boostée par les curateurs.
+          </span>
+          <button class="btn-primary" id="t-btn-publish" onclick="publishPost()">Publier</button>
+        </div>
+      </div>
+
+      <div class="feed-grid" id="discover-grid"></div>
+    </section>
+
+    <!-- ONGLET TENDANCES -->
+    <section id="sec-trending" class="section hidden">
+      <h3 id="t-trend-title" style="margin-bottom:12px;">Publications les plus boostées</h3>
+      <div class="feed-grid" id="trending-grid"></div>
+    </section>
+
+    <!-- ONGLET BOUTIQUE -->
+    <section id="sec-store" class="section hidden">
+      <h3 id="t-store-title" style="margin-bottom:6px;">Boutique VibeStore — Options &amp; Boosts</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;" id="t-store-sub">
+        L'accès de base reste gratuit. Ces options facultatives augmentent tes boosts, ta visibilité ou ton multiplicateur de gains.
+      </p>
+      <div class="store-grid" id="store-grid"></div>
+    </section>
+
+    <!-- ONGLET ECONOMIE -->
+    <section id="sec-economy" class="section hidden">
+      <div class="split-box">
+        <h3 id="t-econ-title">Modèle de répartition des revenus</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;" id="t-econ-sub">
+          Répartition transparente sur le pool : 55 % Créateurs, 20 % Curateurs, 25 % Plateforme (+ 100 % des ventes de la boutique dans la démo).
+        </p>
+
+        <div class="split-bar">
+          <div class="split-creator" title="Créateurs 55%"></div>
+          <div class="split-curator" title="Curateurs 20%"></div>
+          <div class="split-platform" title="Plateforme 25%"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:0.86rem;">
+          <span>🟢 <strong id="t-split-c">Créateurs : 55 %</strong></span>
+          <span>🟣 <strong id="t-split-cu">Curateurs : 20 %</strong></span>
+          <span>🟡 <strong id="t-split-p">Plateforme : 25 %</strong></span>
+        </div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div style="font-size:0.82rem; color:var(--text-muted);" id="t-vip-status-label">Statut actuel :</div>
+            <div style="font-weight:700;" id="vip-status-val">Standard (Multiplicateur x1.00)</div>
+          </div>
+          <button class="btn-primary" id="t-btn-withdraw" onclick="requestWithdraw()">Simuler un retrait</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET APP MOBILE -->
+    <section id="sec-app" class="section hidden">
+      <div class="split-box">
+        <h3 id="t-app-title">Transformer VibePool en application sur ton téléphone</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;" id="t-app-sub">
+          Une fois ton lien public en ligne (ex. Vercel), tu peux l'installer directement sur l'écran d'accueil sans passer par un store.
+        </p>
+
+        <div class="guide-steps">
+          <div class="stat-card">
+            <div class="stat-label">Android (Chrome)</div>
+            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-android">
+              1. Ouvre ton lien public dans Chrome.<br/>
+              2. Appuie sur les trois points en haut à droite.<br/>
+              3. Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».
+            </p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">iPhone (Safari)</div>
+            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-ios">
+              1. Ouvre ton lien public dans Safari.<br/>
+              2. Appuie sur le bouton Partager (carré avec flèche).<br/>
+              3. Fais défiler et appuie sur « Sur l'écran d'accueil ».
+            </p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" id="t-guide-scale-label">Évolution future</div>
+            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-scale">
+              Quand l'audience et les revenus réguliers augmentent, tu pourras passer d'une PWA à une application native ou hybride complète.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav">
+    <button class="active" id="mnav-discover" onclick="openTab('discover')">Découvrir</button>
+    <button id="mnav-trending" onclick="openTab('trending')">Tendances</button>
+    <button id="mnav-store" onclick="openTab('store')">Boutique</button>
+    <button id="mnav-app" onclick="openTab('app')">App</button>
+  </nav>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const RATES = {
+      XAF: { rate: 1, symbol: "FCFA", pos: "after" },
+      USD: { rate: 1 / 600, symbol: "$", pos: "before" },
+      EUR: { rate: 1 / 655, symbol: "€", pos: "after" },
+      NGN: { rate: 1 / 0.38, symbol: "₦", pos: "before" }
+    };
+
+    const state = {
+      lang: "fr",
+      currency: "XAF",
+      tab: "discover",
+      poolXaf: 1250000,
+      walletXaf: 14500,
+      platformRevenueXaf: 312500,
+      boostsLeft: 8,
+      vipActive: false,
+      posts: [
+        {
+          id: 1,
+          author: "@steaves_mood",
+          titleFr: "Pourquoi les petits créateurs méritent une part dès le premier jour",
+          titleEn: "Why small creators deserve a share from day one",
+          bodyFr: "Quand la communauté repère et pousse un bon contenu tôt, tout le monde y gagne.",
+          bodyEn: "When the community spots and boosts great content early, everyone wins.",
+          boosts: 19,
+          topBoosted: false
+        },
+        {
+          id: 2,
+          author: "@vibe_scout",
+          titleFr: "Comment repérer un post à fort potentiel avant qu'il explose",
+          titleEn: "How to spot a high-potential post before it goes viral",
+          bodyFr: "Observe l'idée, la clarté du message et l'engagement des premiers curateurs.",
+          bodyEn: "Look at the idea, clarity of the message, and early curator traction.",
+          boosts: 27,
+          topBoosted: true
+        },
+        {
+          id: 3,
+          author: "@afro_creator",
+          titleFr: "Créer du contenu court accessible à tous sans barrière de langue",
+          titleEn: "Creating short content accessible to everyone with no language barrier",
+          bodyFr: "Un bon visuel et un rythme clair parlent directement au public international.",
+          bodyEn: "Strong visuals and clear pacing speak directly to a global audience.",
+          boosts: 14,
+          topBoosted: false
+        }
+      ]
+    };
+
+    const I18N = {
+      fr: {
+        tagline: "Créer & Curer pour Gagner",
+        btnInstall: "Installer l'App",
+        pwaTitle: "Application Web (PWA) prête pour mobile",
+        pwaDesc: "Ajoute VibePool sur ton écran d'accueil Android ou iPhone pour un accès rapide et fluide.",
+        pwaBtn: "Guide d'installation",
+        statPool: "Pool de Récompenses Actif",
+        statWallet: "Mon Solde (Créateur + Curateur)",
+        statBoosts: "Boosts Disponibles Aujourd'hui",
+        statPlatform: "Revenu Net Plateforme (25% + Boutique)",
+        tabDiscover: "À Découvrir",
+        tabTrending: "Tendances & Viral",
+        tabStore: "Boutique VibeStore",
+        tabEconomy: "Répartition & Gains",
+        tabApp: "App Mobile",
+        mnavDiscover: "Découvrir",
+        mnavTrending: "Tendances",
+        mnavStore: "Boutique",
+        mnavApp: "App",
+        compTitle: "Publier un nouveau contenu",
+        titlePh: "Titre accrocheur de ta publication...",
+        bodyPh: "Partage une idée, une vidéo courte, un son ou une découverte à faire monter...",
+        compNote: "Chaque publication alimente l'activité du pool et peut être boostée par les curateurs.",
+        btnPublish: "Publier",
+        btnBoost: "Booster ce post",
+        trendTitle: "Publications les plus boostées",
+        storeTitle: "Boutique VibeStore — Options & Boosts",
+        storeSub: "L'accès de base reste gratuit. Ces options facultatives augmentent tes boosts, ta visibilité ou ton multiplicateur de gains.",
+        econTitle: "Modèle de répartition des revenus",
+        econSub: "Répartition transparente sur le pool : 55 % Créateurs, 20 % Curateurs, 25 % Plateforme (+ 100 % des ventes de la boutique dans la démo).",
+        splitC: "Créateurs : 55 %",
+        splitCu: "Curateurs : 20 %",
+        splitP: "Plateforme : 25 %",
+        vipLabel: "Statut actuel :",
+        vipOff: "Standard (Multiplicateur x1.00)",
+        vipOn: "Pass Vibe VIP actif (Multiplicateur x1.25)",
+        btnWithdraw: "Simuler un retrait",
+        appTitle: "Transformer VibePool en application sur ton téléphone",
+        appSub: "Une fois ton lien public en ligne (ex. Vercel), tu peux l'installer directement sur l'écran d'accueil sans passer par un store.",
+        guideAndroid: "1. Ouvre ton lien public dans Chrome.<br/>2. Appuie sur les trois points en haut à droite.<br/>3. Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».",
+        guideIos: "1. Ouvre ton lien public dans Safari.<br/>2. Appuie sur le bouton Partager (carré avec flèche).<br/>3. Fais défiler et appuie sur « Sur l'écran d'accueil ».",
+        guideScaleLabel: "Évolution future",
+        guideScale: "Quand l'audience et les revenus réguliers augmentent, tu pourras passer d'une PWA à une application native ou hybride complète.",
+        buyBtn: "Acheter l'option",
+        items: [
+          {
+            id: "pack15",
+            priceXaf: 1500,
+            name: "Pack Chasseur (+15 Boosts)",
+            desc: "Ajoute 15 boosts supplémentaires pour soutenir plus de publications prometteuses."
+          },
+          {
+            id: "top24",
+            priceXaf: 2500,
+            name: "Propulsion Top Fil (24h)",
+            desc: "Met en avant ta publication la plus récente en tête du fil."
+          },
+          {
+            id: "vip",
+            priceXaf: 5000,
+            name: "Pass Vibe VIP (+25% Gains)",
+            desc: "Active un multiplicateur x1.25 sur les récompenses simulées et un badge VIP."
+          }
+        ]
+      },
+      en: {
+        tagline: "Create & Curate to Earn",
+        btnInstall: "Install App",
+        pwaTitle: "Mobile-Ready Web App (PWA)",
+        pwaDesc: "Add VibePool to your Android or iPhone home screen for fast, app-like access.",
+        pwaBtn: "Install Guide",
+        statPool: "Active Rewards Pool",
+        statWallet: "My Balance (Creator + Curator)",
+        statBoosts: "Boosts Available Today",
+        statPlatform: "Platform Net Revenue (25% + Store)",
+        tabDiscover: "Discover",
+        tabTrending: "Trending & Viral",
+        tabStore: "VibeStore",
+        tabEconomy: "Revenue Split",
+        tabApp: "Mobile App",
+        mnavDiscover: "Discover",
+        mnavTrending: "Trending",
+        mnavStore: "Store",
+        mnavApp: "App",
+        compTitle: "Publish new content",
+        titlePh: "Catchy title for your post...",
+        bodyPh: "Share an idea, short video, track, or discovery for curators to boost...",
+        compNote: "Every post drives pool activity and can be boosted by curators.",
+        btnPublish: "Publish",
+        btnBoost: "Boost post",
+        trendTitle: "Most boosted posts",
+        storeTitle: "VibeStore — Optional Power-Ups",
+        storeSub: "Core access stays free. Optional items increase boosts, visibility, or reward multipliers.",
+        econTitle: "Revenue sharing model",
+        econSub: "Transparent pool split: 55% Creators, 20% Curators, 25% Platform (+ 100% of store sales in this demo).",
+        splitC: "Creators: 55%",
+        splitCu: "Curators: 20%",
+        splitP: "Platform: 25%",
+        vipLabel: "Current status:",
+        vipOff: "Standard (x1.00 Multiplier)",
+        vipOn: "Vibe VIP Pass active (x1.25 Multiplier)",
+        btnWithdraw: "Simulate withdrawal",
+        appTitle: "Turn VibePool into a phone app",
+        appSub: "Once your public link is live (e.g. on Vercel), you can install it on your home screen without an app store.",
+        guideAndroid: "1. Open your public link in Chrome.<br/>2. Tap the three dots at the top right.<br/>3. Choose 'Add to Home screen' or 'Install app'.",
+        guideIos: "1. Open your public link in Safari.<br/>2. Tap the Share button (square with arrow).<br/>3. Scroll down and tap 'Add to Home Screen'.",
+        guideScaleLabel: "Future scaling",
+        guideScale: "As retention and steady revenue grow, you can scale from a PWA to a full native or cross-platform app.",
+        buyBtn: "Buy option",
+        items: [
+          {
+            id: "pack15",
+            priceXaf: 1500,
+            name: "Hunter Pack (+15 Boosts)",
+            desc: "Adds 15 extra boosts to back promising posts early."
+          },
+          {
+            id: "top24",
+            priceXaf: 2500,
+            name: "Top Feed Spotlight (24h)",
+            desc: "Highlights your latest post at the top of the feed."
+          },
+          {
+            id: "vip",
+            priceXaf: 5000,
+            name: "Vibe VIP Pass (+25% Rewards)",
+            desc: "Activates a x1.25 simulated reward multiplier and a VIP badge."
+          }
+        ]
+      }
+    };
+
+    function formatMoney(amountXaf) {
+      const cfg = RATES[state.currency] || RATES.XAF;
+      const raw = amountXaf * cfg.rate;
+      const formatted = state.currency === "XAF" || state.currency === "NGN"
+        ? Math.round(raw).toLocaleString("fr-FR")
+        : raw.toFixed(2);
+      return cfg.pos === "before" ? `${cfg.symbol}${formatted}` : `${formatted} ${cfg.symbol}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      renderAll();
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      renderAll();
+    }
+
+    function openTab(tabName) {
+      state.tab = tabName;
+      ["discover", "trending", "store", "economy", "app"].forEach((t) => {
+        document.getElementById(`sec-${t}`).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) btn.classList.toggle("active", t === tabName);
+      });
+      ["discover", "trending", "store", "app"].forEach((m) => {
+        const mbtn = document.getElementById(`mnav-${m}`);
+        if (mbtn) mbtn.classList.toggle("active", m === tabName);
+      });
+    }
+
+    function publishPost() {
+      const titleEl = document.getElementById("post-title");
+      const bodyEl = document.getElementById("post-body");
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title || !body) {
+        showToast(state.lang === "fr" ? "Ajoute un titre et un texte avant de publier." : "Add a title and text before publishing.");
+        return;
+      }
+      state.posts.unshift({
+        id: Date.now(),
+        author: "@you_creator",
+        titleFr: title,
+        titleEn: title,
+        bodyFr: body,
+        bodyEn: body,
+        boosts: 1,
+        topBoosted: false
+      });
+      const creatorGain = Math.round(600 * (state.vipActive ? 1.25 : 1));
+      state.walletXaf += creatorGain;
+      state.poolXaf += Math.round(creatorGain * 0.45);
+      state.platformRevenueXaf += Math.round(creatorGain * 0.25);
+      titleEl.value = "";
+      bodyEl.value = "";
+      renderAll();
+      showToast(state.lang === "fr" ? "Publication ajoutée et récompense créateur créditée !" : "Post published and creator reward credited!");
+    }
+
+    function boostPost(id) {
+      if (state.boostsLeft <= 0) {
+        showToast(state.lang === "fr" ? "Plus de boosts disponibles. Visite la Boutique VibeStore !" : "No boosts left. Check VibeStore!");
+        return;
+      }
+      const post = state.posts.find((p) => p.id === id);
+      if (!post) return;
+      state.boostsLeft -= 1;
+      post.boosts += 1;
+      const curatorGain = Math.round(450 * (state.vipActive ? 1.25 : 1));
+      state.walletXaf += curatorGain;
+      state.poolXaf += Math.round(curatorGain * 0.35);
+      renderAll();
+      showToast(state.lang === "fr" ? "Post boosté ! Tu as gagné une part curateur." : "Post boosted! You earned a curator share.");
+    }
+
+    function buyItem(itemId) {
+      const d = I18N[state.lang];
+      const item = d.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      state.platformRevenueXaf += item.priceXaf;
+      state.poolXaf += Math.round(item.priceXaf * 0.3);
+
+      if (itemId === "pack15") {
+        state.boostsLeft += 15;
+      } else if (itemId === "top24") {
+        if (state.posts.length > 0) {
+          state.posts.forEach((p) => (p.topBoosted = false));
+          state.posts[0].topBoosted = true;
+          state.posts[0].boosts += 10;
+        }
+      } else if (itemId === "vip") {
+        state.vipActive = true;
+      }
+
+      renderAll();
+      showToast(state.lang === "fr" ? `Option activée : ${item.name}` : `Option activated: ${item.name}`);
+    }
+
+    function requestWithdraw() {
+      if (state.walletXaf < 2000) {
+        showToast(state.lang === "fr" ? "Solde insuffisant pour la simulation de retrait." : "Balance too low for withdrawal simulation.");
+        return;
+      }
+      const withdrawn = state.walletXaf;
+      state.walletXaf = 0;
+      renderAll();
+      showToast(
+        state.lang === "fr"
+          ? `Simulation effectuée : ${formatMoney(withdrawn)} retirés.`
+          : `Simulation complete: ${formatMoney(withdrawn)} withdrawn.`
+      );
+    }
+
+    function renderAll() {
+      const d = I18N[state.lang];
+      document.getElementById("t-tagline").textContent = d.tagline;
+      document.getElementById("t-btn-install").textContent = d.btnInstall;
+      document.getElementById("t-pwa-title").textContent = d.pwaTitle;
+      document.getElementById("t-pwa-desc").textContent = d.pwaDesc;
+      document.getElementById("t-pwa-btn").textContent = d.pwaBtn;
+
+      document.getElementById("t-stat-pool").textContent = d.statPool;
+      document.getElementById("t-stat-wallet").textContent = d.statWallet;
+      document.getElementById("t-stat-boosts").textContent = d.statBoosts;
+      document.getElementById("t-stat-platform").textContent = d.statPlatform;
+
+      document.getElementById("stat-pool-val").textContent = formatMoney(state.poolXaf);
+      document.getElementById("stat-wallet-val").textContent = formatMoney(state.walletXaf);
+      document.getElementById("stat-boosts-val").textContent = String(state.boostsLeft);
+      document.getElementById("stat-platform-val").textContent = formatMoney(state.platformRevenueXaf);
+
+      document.getElementById("tab-btn-discover").textContent = d.tabDiscover;
+      document.getElementById("tab-btn-trending").textContent = d.tabTrending;
+      document.getElementById("tab-btn-store").textContent = d.tabStore;
+      document.getElementById("tab-btn-economy").textContent = d.tabEconomy;
+      document.getElementById("tab-btn-app").textContent = d.tabApp;
+
+      document.getElementById("mnav-discover").textContent = d.mnavDiscover;
+      document.getElementById("mnav-trending").textContent = d.mnavTrending;
+      document.getElementById("mnav-store").textContent = d.mnavStore;
+      document.getElementById("mnav-app").textContent = d.mnavApp;
+
+      document.getElementById("t-comp-title").textContent = d.compTitle;
+      document.getElementById("post-title").placeholder = d.titlePh;
+      document.getElementById("post-body").placeholder = d.bodyPh;
+      document.getElementById("t-comp-note").textContent = d.compNote;
+      document.getElementById("t-btn-publish").textContent = d.btnPublish;
+      document.getElementById("t-trend-title").textContent = d.trendTitle;
+      document.getElementById("t-store-title").textContent = d.storeTitle;
+      document.getElementById("t-store-sub").textContent = d.storeSub;
+      document.getElementById("t-econ-title").textContent = d.econTitle;
+      document.getElementById("t-econ-sub").textContent = d.econSub;
+      document.getElementById("t-split-c").textContent = d.splitC;
+      document.getElementById("t-split-cu").textContent = d.splitCu;
+      document.getElementById("t-split-p").textContent = d.splitP;
+      document.getElementById("t-vip-status-label").textContent = d.vipLabel;
+      document.getElementById("vip-status-val").textContent = state.vipActive ? d.vipOn : d.vipOff;
+      document.getElementById("t-btn-withdraw").textContent = d.btnWithdraw;
+      document.getElementById("t-app-title").textContent = d.appTitle;
+      document.getElementById("t-app-sub").textContent = d.appSub;
+      document.getElementById("t-guide-android").innerHTML = d.guideAndroid;
+      document.getElementById("t-guide-ios").innerHTML = d.guideIos;
+      document.getElementById("t-guide-scale-label").textContent = d.guideScaleLabel;
+      document.getElementById("t-guide-scale").textContent = d.guideScale;
+
+      const discoverGrid = document.getElementById("discover-grid");
+      const trendingGrid = document.getElementById("trending-grid");
+
+      const makeCard = (p) => {
+        const title = state.lang === "fr" ? p.titleFr : p.titleEn;
+        const body = state.lang === "fr" ? p.bodyFr : p.bodyEn;
+        return `
+          <article class="post-card ${p.topBoosted ? "boosted-top" : ""}">
+            <div>
+              <div class="post-meta">
+                <span>${p.author}</span>
+                <span class="badge ${p.topBoosted ? "vip" : ""}">${p.topBoosted ? "TOP 24H" : "LIVE POOL"}</span>
+              </div>
+              <div class="post-title">${title}</div>
+              <div class="post-body">${body}</div>
+            </div>
+            <div>
+              <div class="post-metrics" style="margin-bottom:10px;">
+                <span>⚡ ${p.boosts} boosts</span>
+                <span>💎 Pool Share</span>
+              </div>
+              <button class="btn-primary" style="width:100%;" onclick="boostPost(${p.id})">${d.btnBoost}</button>
+            </div>
+          </article>
+        `;
+      };
+
+      discoverGrid.innerHTML = state.posts.map(makeCard).join("");
+      const sorted = [...state.posts].sort((a, b) => b.boosts - a.boosts);
+      trendingGrid.innerHTML = sorted.map(makeCard).join("");
+
+      const storeGrid = document.getElementById("store-grid");
+      storeGrid.innerHTML = d.items.map((item) => `
+        <div class="store-card">
+          <div>
+            <div class="badge ${item.id === "vip" ? "vip" : ""}">${item.id.toUpperCase()}</div>
+            <div class="price-tag">${formatMoney(item.priceXaf)}</div>
+            <div class="post-title">${item.name}</div>
+            <div class="post-body">${item.desc}</div>
+          </div>
+          <button class="btn-purple" onclick="buyItem('${item.id}')">${d.buyBtn}</button>
+        </div>
+      `).join("");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

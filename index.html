@@ -2,1035 +2,1076 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VibePool — Réseau Social à Revenus Partagés</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#060812" />
+  <title>VibePool 2.0 — Liquid Glass</title>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-panel: #111827;
-      --bg-card: rgba(23, 32, 51, 0.86);
-      --bg-soft: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg-base: #060812;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-bg-strong: rgba(18, 22, 38, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 12px 32px rgba(0, 0, 0, 0.45);
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-muted: rgba(226, 232, 240, 0.68);
       --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.25);
       --purple: #8b5cf6;
-      --purple-glow: rgba(139, 92, 246, 0.25);
+      --cyan: #38bdf8;
+      --pink: #ec4899;
       --amber: #f59e0b;
-      --radius: 16px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.16), transparent 40%),
-        var(--bg-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
-      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 112px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
+    /* Arrière-plan Aurore Liquid Glass */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #0d1326 0%, #05070f 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.55;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #7c3aed; top: -60px; left: -70px; }
+    .orb-2 { width: 300px; height: 300px; background: #10b981; top: 32%; right: -80px; animation-delay: -4s; }
+    .orb-3 { width: 340px; height: 340px; background: #0284c7; bottom: -80px; left: 10%; animation-delay: -8s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.08); }
     }
 
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+    }
+
+    /* En-tête vitré */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
+      z-index: 40;
       padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald), var(--purple));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      font-size: 1.1rem;
-      box-shadow: 0 0 20px var(--purple-glow);
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      background: rgba(8, 11, 22, 0.58);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-pill {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan), var(--purple));
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand span { font-size: 10px; color: var(--cyan); display: block; font-weight: 600; }
 
-    select, button {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      background: var(--bg-soft);
-      padding: 8px 12px;
-      font-size: 0.86rem;
+    .header-controls { display: flex; align-items: center; gap: 6px; }
+    .pill-btn, select.pill-select {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.2s ease;
+      backdrop-filter: blur(12px);
+    }
+    .pill-install {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(56, 189, 248, 0.35));
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
-    select option {
-      background: #111827;
-      color: #f8fafc;
-    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
 
-    button:hover, select:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      border: none;
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 4px 16px var(--emerald-glow);
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, var(--purple), #6d28d9);
-      border: none;
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 4px 16px var(--purple-glow);
-    }
-
-    .lang-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .lang-btn {
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      padding: 7px 11px;
-      font-weight: 700;
-    }
-
-    .lang-btn.active {
-      background: var(--purple);
-      color: #fff;
-    }
-
-    .pwa-banner {
-      margin-top: 14px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(139, 92, 246, 0.16));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      backdrop-filter: blur(10px);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-top: 4px;
-      color: var(--emerald);
-    }
-
-    .stat-value.purple {
-      color: #c4b5fd;
-    }
-
-    .stat-value.amber {
-      color: #fcd34d;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .tab-btn {
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    .tab-btn.active {
-      background: rgba(139, 92, 246, 0.22);
-      border-color: var(--purple);
-      color: #fff;
-    }
-
-    .section {
-      margin-top: 18px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .composer {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+    /* Barre Pool en direct */
+    .pulse-bar {
+      border-radius: var(--radius-xl);
+      padding: 14px 16px;
       margin-bottom: 16px;
-    }
-
-    .composer-row {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    input, textarea {
-      width: 100%;
-      font-family: inherit;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text-main);
-      font-size: 0.92rem;
-    }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .feed-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-    }
-
-    .post-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .post-card.boosted-top {
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
-    }
-
-    .post-meta {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(139, 92, 246, 0.16));
+    }
+    .pulse-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--cyan); font-weight: 700; }
+    .pulse-amount { font-size: 21px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .pulse-sub { font-size: 11px; color: #6ee7b7; margin-top: 2px; font-weight: 600; }
+    .pulse-badge {
+      font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* Cartes Flux Accueil & Découvrir (Photos + Écrits) */
+    .feed-card {
+      border-radius: var(--radius-xl);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .author { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    }
+    .mult-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card-body { font-size: 14px; line-height: 1.48; color: var(--text-muted); margin-bottom: 12px; }
+    .card-photo {
+      width: 100%; max-height: 280px; object-fit: cover;
+      border-radius: 16px; margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Barre d'interaction complète (Vues, Likes, Commentaires, Favoris, Partage) */
+    .interaction-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 8px;
+    }
+    .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .action-btn {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted);
+      font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px;
+      cursor: pointer; padding: 5px 9px; border-radius: 999px; transition: all 0.15s ease;
+    }
+    .action-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .action-btn.liked { color: var(--pink); border-color: rgba(236, 72, 153, 0.4); background: rgba(236, 72, 153, 0.12); font-weight: 700; }
+    .action-btn.saved { color: var(--amber); border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); font-weight: 700; }
+    .action-btn:active { transform: scale(0.92); }
+
+    /* Aperçu du dernier commentaire sous le post */
+    .comment-preview {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 12px;
       color: var(--text-muted);
+      cursor: pointer;
     }
+    .comment-preview strong { color: #fff; }
 
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
-
-    .badge.vip {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fde68a;
+    .pool-share { font-size: 12px; color: #6ee7b7; font-weight: 600; }
+    .boost-btn {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; font-weight: 700; font-size: 12px;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
     }
+    .boost-btn:active { transform: scale(0.96); }
 
-    .post-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-top: 8px;
+    /* Espace Vidéos séparé style TikTok */
+    .video-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
     }
-
-    .post-body {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-top: 6px;
-    }
-
-    .post-metrics {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-soft);
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .store-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .store-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      max-height: 490px;
+      background: linear-gradient(160deg, #1e1b4b, #0f172a, #064e3b);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      padding: 16px;
+      position: relative;
+    }
+    .video-frame video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    }
+    .video-overlay {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+      pointer-events: none;
+    }
+    .video-overlay button, .video-overlay .video-bottom { pointer-events: auto; }
+    .video-top-meta { display: flex; justify-content: space-between; align-items: center; }
+    .video-tag {
+      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
 
-    .price-tag {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--emerald);
-      margin: 8px 0 4px;
+    /* Barre latérale TikTok sur vidéo (Likes, Commentaires, Favoris, Partage) */
+    .video-side-actions {
+      position: absolute; right: 12px; bottom: 86px; z-index: 10;
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .side-icon-btn {
+      background: rgba(10, 15, 30, 0.65); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: #fff;
+    }
+    .side-icon-btn span.ico { font-size: 18px; }
+    .side-icon-btn.liked { color: var(--pink); border-color: var(--pink); background: rgba(236, 72, 153, 0.22); }
+    .side-icon-btn.saved { color: var(--amber); border-color: var(--amber); background: rgba(245, 158, 11, 0.22); }
+    .side-icon-label { font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.85); }
+
+    .video-bottom {
+      background: rgba(10, 14, 28, 0.68); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px; padding: 12px; margin-top: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    .split-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+    /* VibeStore & Compte */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat-box { border-radius: var(--radius-lg); padding: 14px; }
+    .stat-box small { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .stat-box strong { font-size: 17px; font-weight: 800; }
+    .performance-card { border-radius: var(--radius-xl); padding: 15px; margin-bottom: 14px; }
+    .perf-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px;
+    }
+    .perf-row:last-child { border-bottom: none; }
+    .store-item {
+      border-radius: var(--radius-xl); padding: 15px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
 
-    .split-bar {
-      display: flex;
-      height: 16px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 14px 0;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .split-creator {
-      width: 55%;
-      background: var(--emerald);
-    }
-
-    .split-curator {
-      width: 20%;
-      background: var(--purple);
-    }
-
-    .split-platform {
-      width: 25%;
-      background: var(--amber);
-    }
-
-    .guide-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .mobile-nav {
+    /* Barre de navigation basse Liquid Glass */
+    .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 35;
-      background: rgba(9, 13, 22, 0.94);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px;
-      gap: 4px;
-    }
-
-    .mobile-nav button {
-      border: none;
-      background: transparent;
-      padding: 8px 4px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .mobile-nav button.active {
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      right: 16px;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 520px;
       z-index: 50;
-      background: #0f172a;
-      border: 1px solid var(--emerald);
-      color: #f8fafc;
-      padding: 12px 16px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      font-size: 0.88rem;
-      max-width: 340px;
+      border-radius: 999px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(16, 20, 36, 0.68);
+      backdrop-filter: blur(30px) saturate(200%);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+    .nav-item {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 10px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 17px; }
+    .nav-item.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .nav-create {
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, var(--purple), var(--cyan), var(--emerald));
+      color: #fff; font-size: 24px; font-weight: 700;
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.55);
     }
 
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 24px;
-      }
-      .mobile-nav {
-        display: none;
-      }
+    /* Modales vitrées (Création, Commentaires, Installation) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(3, 5, 12, 0.72);
+      backdrop-filter: blur(14px);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 520px; border-radius: 28px; padding: 20px;
+      background: rgba(18, 23, 42, 0.9);
+      backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: var(--glass-highlight);
+      max-height: 82vh; display: flex; flex-direction: column;
+    }
+
+    /* Liste des commentaires */
+    .comments-list {
+      overflow-y: auto; max-height: 46vh; margin: 12px 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .comment-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .comment-text { font-size: 13px; color: #e2e8f0; margin-top: 3px; line-height: 1.4; }
+    .comment-meta { font-size: 11px; color: var(--cyan); font-weight: 700; }
+    .quick-emojis { display: flex; gap: 8px; margin-bottom: 10px; }
+    .emoji-chip {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px; padding: 5px 11px; font-size: 14px; cursor: pointer; color: #fff;
+    }
+    .comment-input-row { display: flex; gap: 8px; }
+
+    .type-tabs { display: flex; gap: 8px; margin: 12px 0; }
+    .type-tab {
+      flex: 1; padding: 9px; border-radius: 14px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; cursor: pointer;
+    }
+    .type-tab.active { background: rgba(139, 92, 246, 0.35); border-color: var(--cyan); }
+    input.glass-input, textarea.glass-input {
+      width: 100%; margin-bottom: 10px; padding: 11px 13px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff; font-size: 14px; outline: none;
+    }
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      z-index: 95; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: none; text-align: center; max-width: 90%;
     }
   </style>
 </head>
 <body>
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="toast" class="toast glass"></div>
+
   <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo">V</div>
-        <div>
-          <div class="brand-title">VibePool</div>
-          <div class="brand-sub" id="t-tagline">Créer &amp; Curer pour Gagner</div>
-        </div>
+    <div class="brand">
+      <div class="logo-pill">V</div>
+      <div>
+        <h1>VibePool</h1>
+        <span data-i18n="tagline">Payé dès la 1ère vue</span>
       </div>
-
-      <div class="controls">
-        <div class="lang-group">
-          <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
-          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
-        </div>
-
-        <select id="currency-select" onchange="setCurrency(this.value)">
-          <option value="XAF">FCFA (XAF)</option>
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="NGN">NGN (₦)</option>
-        </select>
-
-        <button class="btn-purple" id="t-btn-install" onclick="openTab('app')">Installer l'App</button>
-      </div>
+    </div>
+    <div class="header-controls">
+      <button class="pill-btn" id="langBtn" onclick="toggleLang()">FR</button>
+      <select class="pill-select" id="currencySelect" onchange="changeCurrency(this.value)">
+        <option value="FCFA">FCFA</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="NGN">NGN</option>
+      </select>
+      <button class="pill-btn pill-install" onclick="openInstallModal()" data-i18n="installBtn">Installer</button>
     </div>
   </header>
 
   <main class="container">
-    <div class="pwa-banner">
+    <!-- Barre Pool en direct -->
+    <div class="pulse-bar glass">
       <div>
-        <strong id="t-pwa-title">Application Web (PWA) prête pour mobile</strong>
-        <div style="font-size:0.84rem; color:var(--text-muted);" id="t-pwa-desc">
-          Ajoute VibePool sur ton écran d'accueil Android ou iPhone pour un accès rapide et fluide.
-        </div>
+        <div class="pulse-label" data-i18n="poolLabel">Pool de récompenses actif</div>
+        <div class="pulse-amount" id="poolDisplay">1 250 000 FCFA</div>
+        <div class="pulse-sub" data-i18n="zeroThreshold">✅ 0 abonné requis • Gains dès 1 vue & 1 commentaire</div>
       </div>
-      <button class="btn-primary" id="t-pwa-btn" onclick="openTab('app')">Guide d'installation</button>
+      <div class="pulse-badge" id="boostCountBadge">⚡ 8 Boosts</div>
     </div>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label" id="t-stat-pool">Pool de Récompenses Actif</div>
-        <div class="stat-value" id="stat-pool-val"></div>
+    <!-- 1. ACCUEIL & DÉCOUVRIR (Photos + Écrits mélangés) -->
+    <section id="view-home" class="view active">
+      <div class="section-title">
+        <span data-i18n="homeTitle">✨ Accueil & Découvrir (Photos & Écrits)</span>
       </div>
-      <div class="stat-card">
-        <div class="stat-label" id="t-stat-wallet">Mon Solde (Créateur + Curateur)</div>
-        <div class="stat-value purple" id="stat-wallet-val"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label" id="t-stat-boosts">Boosts Disponibles Aujourd'hui</div>
-        <div class="stat-value amber" id="stat-boosts-val"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label" id="t-stat-platform">Revenu Net Plateforme (25% + Boutique)</div>
-        <div class="stat-value" id="stat-platform-val"></div>
-      </div>
+      <div id="mixedFeed"></div>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-btn-discover" onclick="openTab('discover')">À Découvrir</button>
-      <button class="tab-btn" id="tab-btn-trending" onclick="openTab('trending')">Tendances &amp; Viral</button>
-      <button class="tab-btn" id="tab-btn-store" onclick="openTab('store')">Boutique VibeStore</button>
-      <button class="tab-btn" id="tab-btn-economy" onclick="openTab('economy')">Répartition &amp; Gains</button>
-      <button class="tab-btn" id="tab-btn-app" onclick="openTab('app')">App Mobile</button>
-    </div>
+    <!-- 2. ESPACE VIDÉOS (À part) -->
+    <section id="view-videos" class="view">
+      <div class="section-title">
+        <span data-i18n="videoTitle">🎬 Espace Vidéos & Shorts</span>
+        <button class="pill-btn" onclick="openCreateModal('video')" data-i18n="addVideoBtn">+ Vidéo</button>
+      </div>
+      <div id="videoFeed"></div>
+    </section>
 
-    <!-- ONGLET DECOUVERTE -->
-    <section id="sec-discover" class="section">
-      <div class="composer">
-        <h3 id="t-comp-title">Publier un nouveau contenu</h3>
-        <input id="post-title" type="text" placeholder="Titre accrocheur de ta publication..." style="margin-top:10px;" />
-        <div class="composer-row">
-          <textarea id="post-body" placeholder="Partage une idée, une vidéo courte, un son ou une découverte à faire monter..."></textarea>
+    <!-- 3. VIBESTORE (À part) -->
+    <section id="view-store" class="view">
+      <div class="section-title">
+        <span data-i18n="storeTitle">🛍️ Boutique VibeStore</span>
+      </div>
+      <div id="storeList"></div>
+    </section>
+
+    <!-- 4. COMPTE & GAINS (À part) -->
+    <section id="view-account" class="view">
+      <div class="section-title">
+        <span data-i18n="accountTitle">💎 Mon Compte & Gains</span>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box glass">
+          <small data-i18n="creatorBal">Gains Créateur</small>
+          <strong style="color:#6ee7b7" id="creatorDisplay">16 200 FCFA</strong>
         </div>
-        <div class="composer-row" style="justify-content:space-between; align-items:center;">
-          <span style="font-size:0.82rem; color:var(--text-muted);" id="t-comp-note">
-            Chaque publication alimente l'activité du pool et peut être boostée par les curateurs.
-          </span>
-          <button class="btn-primary" id="t-btn-publish" onclick="publishPost()">Publier</button>
+        <div class="stat-box glass">
+          <small data-i18n="curatorBal">Gains Curateur & Avis</small>
+          <strong style="color:#7dd3fc" id="curatorDisplay">6 550 FCFA</strong>
         </div>
       </div>
 
-      <div class="feed-grid" id="discover-grid"></div>
-    </section>
+      <!-- Tableau des performances et rémunérations dès la 1ère vue -->
+      <div class="performance-card glass">
+        <div class="card-title" style="margin-bottom:8px;" data-i18n="perfTitle">📊 Rémunération dès la 1ère interaction</div>
+        <div class="perf-row">
+          <span>👁️ Vues générées (<span id="statsViews">340</span>)</span>
+          <strong id="perfViewsValue">+1 700 FCFA</strong>
+        </div>
+        <div class="perf-row">
+          <span>💬 Commentaires actifs (<span id="statsComments">24</span>)</span>
+          <strong id="perfCommentsValue">+360 FCFA</strong>
+        </div>
+        <div class="perf-row">
+          <span>❤️ Likes reçus (<span id="statsLikes">142</span>)</span>
+          <strong id="perfLikesValue">+1 704 FCFA</strong>
+        </div>
+        <div class="perf-row">
+          <span>🔖 Enregistrements (<span id="statsSaves">48</span>)</span>
+          <strong id="perfSavesValue">+1 680 FCFA</strong>
+        </div>
+        <div class="perf-row">
+          <span>↗️ Partages & Reposts (<span id="statsShares">32</span>)</span>
+          <strong id="perfSharesValue">+1 920 FCFA</strong>
+        </div>
+        <div class="perf-row">
+          <span>🚀 Boosts de Curateurs (<span id="statsBoosts">11</span>)</span>
+          <strong id="perfBoostsValue">+8 836 FCFA</strong>
+        </div>
+        <div class="perf-row" style="border-top: 1px solid rgba(255,255,255,0.15); padding-top:12px; margin-top:4px;">
+          <span style="font-weight:700;">Total Créateur Estimé</span>
+          <strong style="color:var(--emerald)" id="perfTotalValue">16 200 FCFA</strong>
+        </div>
+      </div>
 
-    <!-- ONGLET TENDANCES -->
-    <section id="sec-trending" class="section hidden">
-      <h3 id="t-trend-title" style="margin-bottom:12px;">Publications les plus boostées</h3>
-      <div class="feed-grid" id="trending-grid"></div>
-    </section>
-
-    <!-- ONGLET BOUTIQUE -->
-    <section id="sec-store" class="section hidden">
-      <h3 id="t-store-title" style="margin-bottom:6px;">Boutique VibeStore — Options &amp; Boosts</h3>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;" id="t-store-sub">
-        L'accès de base reste gratuit. Ces options facultatives augmentent tes boosts, ta visibilité ou ton multiplicateur de gains.
-      </p>
-      <div class="store-grid" id="store-grid"></div>
-    </section>
-
-    <!-- ONGLET ECONOMIE -->
-    <section id="sec-economy" class="section hidden">
-      <div class="split-box">
-        <h3 id="t-econ-title">Modèle de répartition des revenus</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;" id="t-econ-sub">
-          Répartition transparente sur le pool : 55 % Créateurs, 20 % Curateurs, 25 % Plateforme (+ 100 % des ventes de la boutique dans la démo).
+      <div class="feed-card glass">
+        <div class="card-title" data-i18n="supportTitle">🛟 Assistance & Guide VibePool</div>
+        <p class="card-body">
+          Sur VibePool, aucun seuil d'abonnés n'est exigé : chaque vue (+5 FCFA), commentaire (+30 FCFA partagés), like, favori ou partage rémunère immédiatement.
         </p>
-
-        <div class="split-bar">
-          <div class="split-creator" title="Créateurs 55%"></div>
-          <div class="split-curator" title="Curateurs 20%"></div>
-          <div class="split-platform" title="Plateforme 25%"></div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:0.86rem;">
-          <span>🟢 <strong id="t-split-c">Créateurs : 55 %</strong></span>
-          <span>🟣 <strong id="t-split-cu">Curateurs : 20 %</strong></span>
-          <span>🟡 <strong id="t-split-p">Plateforme : 25 %</strong></span>
-        </div>
-
-        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <div>
-            <div style="font-size:0.82rem; color:var(--text-muted);" id="t-vip-status-label">Statut actuel :</div>
-            <div style="font-weight:700;" id="vip-status-val">Standard (Multiplicateur x1.00)</div>
-          </div>
-          <button class="btn-primary" id="t-btn-withdraw" onclick="requestWithdraw()">Simuler un retrait</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONGLET APP MOBILE -->
-    <section id="sec-app" class="section hidden">
-      <div class="split-box">
-        <h3 id="t-app-title">Transformer VibePool en application sur ton téléphone</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;" id="t-app-sub">
-          Une fois ton lien public en ligne (ex. Vercel), tu peux l'installer directement sur l'écran d'accueil sans passer par un store.
-        </p>
-
-        <div class="guide-steps">
-          <div class="stat-card">
-            <div class="stat-label">Android (Chrome)</div>
-            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-android">
-              1. Ouvre ton lien public dans Chrome.<br/>
-              2. Appuie sur les trois points en haut à droite.<br/>
-              3. Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».
-            </p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">iPhone (Safari)</div>
-            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-ios">
-              1. Ouvre ton lien public dans Safari.<br/>
-              2. Appuie sur le bouton Partager (carré avec flèche).<br/>
-              3. Fais défiler et appuie sur « Sur l'écran d'accueil ».
-            </p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label" id="t-guide-scale-label">Évolution future</div>
-            <p style="font-size:0.88rem; margin-top:8px;" id="t-guide-scale">
-              Quand l'audience et les revenus réguliers augmentent, tu pourras passer d'une PWA à une application native ou hybride complète.
-            </p>
-          </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="boost-btn" onclick="openInstallModal()">📲 Installer sur iPhone / Android</button>
+          <button class="pill-btn" onclick="showToast('Support VibePool : support@vibepool.app')">💬 Contacter le Support</button>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="mobile-nav">
-    <button class="active" id="mnav-discover" onclick="openTab('discover')">Découvrir</button>
-    <button id="mnav-trending" onclick="openTab('trending')">Tendances</button>
-    <button id="mnav-store" onclick="openTab('store')">Boutique</button>
-    <button id="mnav-app" onclick="openTab('app')">App</button>
+  <!-- Navigation basse Liquid Glass -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchView('home')">
+      <span class="ico">✨</span>
+      <span data-i18n="navHome">Découvrir</span>
+    </button>
+    <button class="nav-item" id="nav-videos" onclick="switchView('videos')">
+      <span class="ico">🎬</span>
+      <span data-i18n="navVideos">Vidéos</span>
+    </button>
+    <button class="nav-create" onclick="openCreateModal('text')">+</button>
+    <button class="nav-item" id="nav-store" onclick="switchView('store')">
+      <span class="ico">🛍️</span>
+      <span data-i18n="navStore">VibeStore</span>
+    </button>
+    <button class="nav-item" id="nav-account" onclick="switchView('account')">
+      <span class="ico">💎</span>
+      <span data-i18n="navAccount">Gains</span>
+    </button>
   </nav>
 
-  <div class="toast hidden" id="toast"></div>
+  <!-- Modale Espace Commentaires (style TikTok / Instagram) -->
+  <div class="modal-backdrop" id="commentsModal" onclick="if(event.target===this)closeModal('commentsModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:16px;" id="commentsModalTitle">💬 Commentaires (0)</strong>
+          <div style="font-size:11px;color:#6ee7b7;font-weight:600;">+15 FCFA Créateur • +10 FCFA Commentateur par avis</div>
+        </div>
+        <button class="pill-btn" onclick="closeModal('commentsModal')">✕</button>
+      </div>
+
+      <div class="comments-list" id="commentsList"></div>
+
+      <div class="quick-emojis">
+        <button class="emoji-chip" onclick="quickComment('🔥 Incroyable !')">🔥 Incroyable</button>
+        <button class="emoji-chip" onclick="quickComment('💯 Validé à 100%')">💯 Validé</button>
+        <button class="emoji-chip" onclick="quickComment('🚀 Je booste !')">🚀 Je booste</button>
+      </div>
+
+      <div class="comment-input-row">
+        <input class="glass-input" style="margin-bottom:0;" id="commentInput" placeholder="Ajouter un commentaire rémunéré..." onkeydown="if(event.key==='Enter')submitComment()" />
+        <button class="boost-btn" onclick="submitComment()">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Création (Vidéo / Photo / Écrit) -->
+  <div class="modal-backdrop" id="createModal" onclick="if(event.target===this)closeModal('createModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:16px;" data-i18n="createTitle">Créer sur VibePool</strong>
+        <button class="pill-btn" onclick="closeModal('createModal')">✕</button>
+      </div>
+      <div class="type-tabs">
+        <button class="type-tab active" id="tab-text" onclick="setPostType('text')">✍️ Écrit</button>
+        <button class="type-tab" id="tab-photo" onclick="setPostType('photo')">🖼️ Photo</button>
+        <button class="type-tab" id="tab-video" onclick="setPostType('video')">🎬 Vidéo</button>
+      </div>
+      <input class="glass-input" id="postTitle" placeholder="Titre accrocheur..." />
+      <textarea class="glass-input" id="postDesc" rows="3" placeholder="Partage ton idée, ta photo ou ta vidéo..."></textarea>
+      <div id="mediaPickerWrap" style="display:none;margin-bottom:10px;">
+        <input class="glass-input" type="file" id="mediaFile" accept="image/*,video/*" />
+      </div>
+      <button class="boost-btn" style="width:100%;padding:12px;font-size:14px;" onclick="publishContent()" data-i18n="publishBtn">Publier maintenant</button>
+    </div>
+  </div>
+
+  <!-- Modale Installation iOS / Android -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this)closeModal('installModal')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:16px;">📲 Installer VibePool</strong>
+        <button class="pill-btn" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <p class="card-body" style="margin-bottom:10px;">
+        <strong>Sur iPhone (Safari) :</strong><br/>
+        1. Appuie sur <strong>Partager</strong> (icône carré avec flèche ↑ en bas).<br/>
+        2. Choisis <strong>« Sur l'écran d'accueil »</strong>.<br/>
+        3. Appuie sur <strong>Ajouter</strong>.
+      </p>
+      <p class="card-body">
+        <strong>Sur Android (Chrome) :</strong><br/>
+        Appuie sur le menu <strong>⋮</strong> en haut à droite puis <strong>« Installer l'application »</strong>.
+      </p>
+    </div>
+  </div>
 
   <script>
-    const RATES = {
-      XAF: { rate: 1, symbol: "FCFA", pos: "after" },
-      USD: { rate: 1 / 600, symbol: "$", pos: "before" },
-      EUR: { rate: 1 / 655, symbol: "€", pos: "after" },
-      NGN: { rate: 1 / 0.38, symbol: "₦", pos: "before" }
+    let lang = 'fr';
+    let currency = 'FCFA';
+    let postType = 'text';
+    let poolBase = 1250000;
+    let creatorBase = 16200;
+    let curatorBase = 6550;
+    let boostsLeft = 8;
+    let activeCommentTarget = { kind: 'post', index: 0 };
+
+    let stats = {
+      views: 340,
+      comments: 24,
+      likes: 142,
+      saves: 48,
+      shares: 32,
+      boosts: 11
     };
 
-    const state = {
-      lang: "fr",
-      currency: "XAF",
-      tab: "discover",
-      poolXaf: 1250000,
-      walletXaf: 14500,
-      platformRevenueXaf: 312500,
-      boostsLeft: 8,
-      vipActive: false,
-      posts: [
-        {
-          id: 1,
-          author: "@steaves_mood",
-          titleFr: "Pourquoi les petits créateurs méritent une part dès le premier jour",
-          titleEn: "Why small creators deserve a share from day one",
-          bodyFr: "Quand la communauté repère et pousse un bon contenu tôt, tout le monde y gagne.",
-          bodyEn: "When the community spots and boosts great content early, everyone wins.",
-          boosts: 19,
-          topBoosted: false
-        },
-        {
-          id: 2,
-          author: "@vibe_scout",
-          titleFr: "Comment repérer un post à fort potentiel avant qu'il explose",
-          titleEn: "How to spot a high-potential post before it goes viral",
-          bodyFr: "Observe l'idée, la clarté du message et l'engagement des premiers curateurs.",
-          bodyEn: "Look at the idea, clarity of the message, and early curator traction.",
-          boosts: 27,
-          topBoosted: true
-        },
-        {
-          id: 3,
-          author: "@afro_creator",
-          titleFr: "Créer du contenu court accessible à tous sans barrière de langue",
-          titleEn: "Creating short content accessible to everyone with no language barrier",
-          bodyFr: "Un bon visuel et un rythme clair parlent directement au public international.",
-          bodyEn: "Strong visuals and clear pacing speak directly to a global audience.",
-          boosts: 14,
-          topBoosted: false
-        }
-      ]
-    };
+    const rates = { FCFA: 1, USD: 0.00165, EUR: 0.00152, NGN: 2.65 };
 
-    const I18N = {
-      fr: {
-        tagline: "Créer & Curer pour Gagner",
-        btnInstall: "Installer l'App",
-        pwaTitle: "Application Web (PWA) prête pour mobile",
-        pwaDesc: "Ajoute VibePool sur ton écran d'accueil Android ou iPhone pour un accès rapide et fluide.",
-        pwaBtn: "Guide d'installation",
-        statPool: "Pool de Récompenses Actif",
-        statWallet: "Mon Solde (Créateur + Curateur)",
-        statBoosts: "Boosts Disponibles Aujourd'hui",
-        statPlatform: "Revenu Net Plateforme (25% + Boutique)",
-        tabDiscover: "À Découvrir",
-        tabTrending: "Tendances & Viral",
-        tabStore: "Boutique VibeStore",
-        tabEconomy: "Répartition & Gains",
-        tabApp: "App Mobile",
-        mnavDiscover: "Découvrir",
-        mnavTrending: "Tendances",
-        mnavStore: "Boutique",
-        mnavApp: "App",
-        compTitle: "Publier un nouveau contenu",
-        titlePh: "Titre accrocheur de ta publication...",
-        bodyPh: "Partage une idée, une vidéo courte, un son ou une découverte à faire monter...",
-        compNote: "Chaque publication alimente l'activité du pool et peut être boostée par les curateurs.",
-        btnPublish: "Publier",
-        btnBoost: "Booster ce post",
-        trendTitle: "Publications les plus boostées",
-        storeTitle: "Boutique VibeStore — Options & Boosts",
-        storeSub: "L'accès de base reste gratuit. Ces options facultatives augmentent tes boosts, ta visibilité ou ton multiplicateur de gains.",
-        econTitle: "Modèle de répartition des revenus",
-        econSub: "Répartition transparente sur le pool : 55 % Créateurs, 20 % Curateurs, 25 % Plateforme (+ 100 % des ventes de la boutique dans la démo).",
-        splitC: "Créateurs : 55 %",
-        splitCu: "Curateurs : 20 %",
-        splitP: "Plateforme : 25 %",
-        vipLabel: "Statut actuel :",
-        vipOff: "Standard (Multiplicateur x1.00)",
-        vipOn: "Pass Vibe VIP actif (Multiplicateur x1.25)",
-        btnWithdraw: "Simuler un retrait",
-        appTitle: "Transformer VibePool en application sur ton téléphone",
-        appSub: "Une fois ton lien public en ligne (ex. Vercel), tu peux l'installer directement sur l'écran d'accueil sans passer par un store.",
-        guideAndroid: "1. Ouvre ton lien public dans Chrome.<br/>2. Appuie sur les trois points en haut à droite.<br/>3. Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».",
-        guideIos: "1. Ouvre ton lien public dans Safari.<br/>2. Appuie sur le bouton Partager (carré avec flèche).<br/>3. Fais défiler et appuie sur « Sur l'écran d'accueil ».",
-        guideScaleLabel: "Évolution future",
-        guideScale: "Quand l'audience et les revenus réguliers augmentent, tu pourras passer d'une PWA à une application native ou hybride complète.",
-        buyBtn: "Acheter l'option",
-        items: [
-          {
-            id: "pack15",
-            priceXaf: 1500,
-            name: "Pack Chasseur (+15 Boosts)",
-            desc: "Ajoute 15 boosts supplémentaires pour soutenir plus de publications prometteuses."
-          },
-          {
-            id: "top24",
-            priceXaf: 2500,
-            name: "Propulsion Top Fil (24h)",
-            desc: "Met en avant ta publication la plus récente en tête du fil."
-          },
-          {
-            id: "vip",
-            priceXaf: 5000,
-            name: "Pass Vibe VIP (+25% Gains)",
-            desc: "Active un multiplicateur x1.25 sur les récompenses simulées et un badge VIP."
-          }
+    function fmt(fcfa) {
+      const val = fcfa * rates[currency];
+      if (currency === 'FCFA' || currency === 'NGN') return Math.round(val).toLocaleString('fr-FR') + ' ' + currency;
+      return val.toFixed(2) + ' ' + currency;
+    }
+
+    const posts = [
+      {
+        type: 'photo',
+        author: '@steaves_mood',
+        title: 'Nouveau studio mobile prêt pour les créateurs !',
+        body: 'Pas besoin de gros matériel : un téléphone, une bonne lumière et la communauté VibePool pour gagner dès la première vue.',
+        photo: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+        mult: 'x3 Gains précoces',
+        views: 215,
+        likes: 124, liked: false,
+        saves: 38, saved: false,
+        shares: 22,
+        boosts: 42,
+        comments: [
+          { user: '@mina_curate', text: 'Le rendu visuel est super propre, je booste !', likes: 9, liked: false },
+          { user: '@kofi_beats', text: 'Enfin une appli où on gagne dès les premières vues 🔥', likes: 5, liked: false }
         ]
       },
-      en: {
-        tagline: "Create & Curate to Earn",
-        btnInstall: "Install App",
-        pwaTitle: "Mobile-Ready Web App (PWA)",
-        pwaDesc: "Add VibePool to your Android or iPhone home screen for fast, app-like access.",
-        pwaBtn: "Install Guide",
-        statPool: "Active Rewards Pool",
-        statWallet: "My Balance (Creator + Curator)",
-        statBoosts: "Boosts Available Today",
-        statPlatform: "Platform Net Revenue (25% + Store)",
-        tabDiscover: "Discover",
-        tabTrending: "Trending & Viral",
-        tabStore: "VibeStore",
-        tabEconomy: "Revenue Split",
-        tabApp: "Mobile App",
-        mnavDiscover: "Discover",
-        mnavTrending: "Trending",
-        mnavStore: "Store",
-        mnavApp: "App",
-        compTitle: "Publish new content",
-        titlePh: "Catchy title for your post...",
-        bodyPh: "Share an idea, short video, track, or discovery for curators to boost...",
-        compNote: "Every post drives pool activity and can be boosted by curators.",
-        btnPublish: "Publish",
-        btnBoost: "Boost post",
-        trendTitle: "Most boosted posts",
-        storeTitle: "VibeStore — Optional Power-Ups",
-        storeSub: "Core access stays free. Optional items increase boosts, visibility, or reward multipliers.",
-        econTitle: "Revenue sharing model",
-        econSub: "Transparent pool split: 55% Creators, 20% Curators, 25% Platform (+ 100% of store sales in this demo).",
-        splitC: "Creators: 55%",
-        splitCu: "Curators: 20%",
-        splitP: "Platform: 25%",
-        vipLabel: "Current status:",
-        vipOff: "Standard (x1.00 Multiplier)",
-        vipOn: "Vibe VIP Pass active (x1.25 Multiplier)",
-        btnWithdraw: "Simulate withdrawal",
-        appTitle: "Turn VibePool into a phone app",
-        appSub: "Once your public link is live (e.g. on Vercel), you can install it on your home screen without an app store.",
-        guideAndroid: "1. Open your public link in Chrome.<br/>2. Tap the three dots at the top right.<br/>3. Choose 'Add to Home screen' or 'Install app'.",
-        guideIos: "1. Open your public link in Safari.<br/>2. Tap the Share button (square with arrow).<br/>3. Scroll down and tap 'Add to Home Screen'.",
-        guideScaleLabel: "Future scaling",
-        guideScale: "As retention and steady revenue grow, you can scale from a PWA to a full native or cross-platform app.",
-        buyBtn: "Buy option",
-        items: [
-          {
-            id: "pack15",
-            priceXaf: 1500,
-            name: "Hunter Pack (+15 Boosts)",
-            desc: "Adds 15 extra boosts to back promising posts early."
-          },
-          {
-            id: "top24",
-            priceXaf: 2500,
-            name: "Top Feed Spotlight (24h)",
-            desc: "Highlights your latest post at the top of the feed."
-          },
-          {
-            id: "vip",
-            priceXaf: 5000,
-            name: "Vibe VIP Pass (+25% Rewards)",
-            desc: "Activates a x1.25 simulated reward multiplier and a VIP badge."
-          }
+      {
+        type: 'text',
+        author: '@mina_curate',
+        title: 'Pourquoi VibePool bat les autres réseaux',
+        body: 'Ailleurs il faut 10 000 abonnés avant de toucher 1 franc. Ici chaque vue, chaque commentaire et chaque boost rémunère dès le jour 1.',
+        mult: 'x2.5 Top Pépite',
+        views: 125,
+        likes: 89, liked: false,
+        saves: 21, saved: false,
+        shares: 14,
+        boosts: 29,
+        comments: [
+          { user: '@alex_dla', text: 'C’est exactement ça qui motive les petits créateurs 💯', likes: 12, liked: false }
         ]
       }
-    };
+    ];
 
-    function formatMoney(amountXaf) {
-      const cfg = RATES[state.currency] || RATES.XAF;
-      const raw = amountXaf * cfg.rate;
-      const formatted = state.currency === "XAF" || state.currency === "NGN"
-        ? Math.round(raw).toLocaleString("fr-FR")
-        : raw.toFixed(2);
-      return cfg.pos === "before" ? `${cfg.symbol}${formatted}` : `${formatted} ${cfg.symbol}`;
+    const videos = [
+      {
+        author: '@steaves_mood',
+        title: 'Transition visuelle sans paroles • VibePool Original',
+        tag: '🔥 En direct du Pool • x3',
+        views: 540,
+        likes: 342, liked: false,
+        saves: 88, saved: false,
+        shares: 54,
+        boosts: 64,
+        src: '',
+        comments: [
+          { user: '@linda_vibe', text: 'La transition est fluide !! 👏', likes: 18, liked: false }
+        ]
+      },
+      {
+        author: '@kofi_beats',
+        title: 'Ambiance Afro-Urbain & Création nocturne',
+        tag: '⚡ Nouveau Créateur',
+        views: 310,
+        likes: 211, liked: false,
+        saves: 43, saved: false,
+        shares: 28,
+        boosts: 31,
+        src: '',
+        comments: []
+      }
+    ];
+
+    const storeProducts = [
+      { name: 'Pack 10 Boosts Turbo', desc: 'Propulse tes créations en tête du flux Découvrir.', price: 2500 },
+      { name: 'Badge Curateur Liquid Glass', desc: '+20% de récompense sur chaque contenu boosté ou commenté.', price: 5000 },
+      { name: 'Mise en avant Espace Vidéos (24h)', desc: 'Affiche ta vidéo en tête de l’onglet Vidéos.', price: 7500 }
+    ];
+
+    function renderAll() {
+      document.getElementById('poolDisplay').textContent = fmt(poolBase);
+      document.getElementById('creatorDisplay').textContent = fmt(creatorBase);
+      document.getElementById('curatorDisplay').textContent = fmt(curatorBase);
+      document.getElementById('boostCountBadge').textContent = `⚡ ${boostsLeft} Boosts`;
+
+      document.getElementById('statsViews').textContent = stats.views;
+      document.getElementById('statsComments').textContent = stats.comments;
+      document.getElementById('statsLikes').textContent = stats.likes;
+      document.getElementById('statsSaves').textContent = stats.saves;
+      document.getElementById('statsShares').textContent = stats.shares;
+      document.getElementById('statsBoosts').textContent = stats.boosts;
+
+      document.getElementById('perfViewsValue').textContent = '+' + fmt(stats.views * 5);
+      document.getElementById('perfCommentsValue').textContent = '+' + fmt(stats.comments * 15);
+      document.getElementById('perfLikesValue').textContent = '+' + fmt(stats.likes * 12);
+      document.getElementById('perfSavesValue').textContent = '+' + fmt(stats.saves * 35);
+      document.getElementById('perfSharesValue').textContent = '+' + fmt(stats.shares * 60);
+      document.getElementById('perfBoostsValue').textContent = '+' + fmt(stats.boosts * 803);
+      document.getElementById('perfTotalValue').textContent = fmt(creatorBase);
+
+      const mixedEl = document.getElementById('mixedFeed');
+      mixedEl.innerHTML = posts.map((p, idx) => {
+        const lastC = p.comments[0];
+        return `
+        <article class="feed-card glass">
+          <div class="card-top">
+            <div class="author"><div class="avatar">${p.author[1].toUpperCase()}</div><span>${p.author}</span></div>
+            <span class="mult-badge">${p.mult}</span>
+          </div>
+          <div class="card-title">${p.title}</div>
+          <p class="card-body">${p.body}</p>
+          ${p.photo ? `<img class="card-photo" src="${p.photo}" alt="VibePool media" />` : ''}
+
+          <div class="interaction-bar">
+            <div class="action-group">
+              <button class="action-btn" onclick="registerView('post', ${idx})" title="Compter une vue (+5 FCFA)">
+                <span>👁️</span><span>${p.views}</span>
+              </button>
+              <button class="action-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike('post', ${idx})">
+                <span>${p.liked ? '❤️' : '♡'}</span><span>${p.likes}</span>
+              </button>
+              <button class="action-btn" onclick="openComments('post', ${idx})">
+                <span>💬</span><span>${p.comments.length}</span>
+              </button>
+              <button class="action-btn ${p.saved ? 'saved' : ''}" onclick="toggleSave('post', ${idx})">
+                <span>${p.saved ? '🔖' : '☆'}</span><span>${p.saves}</span>
+              </button>
+              <button class="action-btn" onclick="shareContent('post', ${idx})">
+                <span>↗️</span><span>${p.shares}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="comment-preview" onclick="openComments('post', ${idx})">
+            ${lastC
+              ? `<strong>${lastC.user}</strong> : ${lastC.text} <span style="color:var(--cyan);margin-left:6px;">Voir les ${p.comments.length} avis →</span>`
+              : `💬 Sois le 1er à commenter (+10 FCFA pour toi, +15 FCFA créateur)`}
+          </div>
+
+          <div class="card-footer">
+            <span class="pool-share">⚡ ${p.boosts} boosts • Dès 1 vue</span>
+            <button class="boost-btn" onclick="boostPost('post', ${idx})">🚀 Booster</button>
+          </div>
+        </article>
+      `}).join('');
+
+      const videoEl = document.getElementById('videoFeed');
+      videoEl.innerHTML = videos.map((v, idx) => `
+        <article class="video-card glass">
+          <div class="video-frame">
+            ${v.src ? `<video src="${v.src}" controls playsinline loop></video>` : ''}
+
+            <div class="video-side-actions">
+              <div class="side-icon-btn" onclick="registerView('video', ${idx})">
+                <span class="ico">👁️</span>
+              </div>
+              <span class="side-icon-label">${v.views}</span>
+
+              <div class="side-icon-btn ${v.liked ? 'liked' : ''}" onclick="toggleLike('video', ${idx})">
+                <span class="ico">❤️</span>
+              </div>
+              <span class="side-icon-label">${v.likes}</span>
+
+              <div class="side-icon-btn" onclick="openComments('video', ${idx})">
+                <span class="ico">💬</span>
+              </div>
+              <span class="side-icon-label">${v.comments.length}</span>
+
+              <div class="side-icon-btn ${v.saved ? 'saved' : ''}" onclick="toggleSave('video', ${idx})">
+                <span class="ico">🔖</span>
+              </div>
+              <span class="side-icon-label">${v.saves}</span>
+
+              <div class="side-icon-btn" onclick="shareContent('video', ${idx})">
+                <span class="ico">↗️</span>
+              </div>
+              <span class="side-icon-label">${v.shares}</span>
+            </div>
+
+            <div class="video-overlay">
+              <div class="video-top-meta">
+                <span class="video-tag">${v.tag}</span>
+              </div>
+              <div class="video-bottom">
+                <div style="max-width:65%;">
+                  <div style="font-size:12px;color:#7dd3fc;font-weight:700;">${v.author}</div>
+                  <div style="font-size:14px;font-weight:700;">${v.title}</div>
+                  <div style="font-size:11px;color:#6ee7b7;margin-top:2px;">⚡ ${v.boosts} boosts • ${v.comments.length} commentaires</div>
+                </div>
+                <button class="boost-btn" onclick="boostPost('video', ${idx})">🚀 Booster</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const storeEl = document.getElementById('storeList');
+      storeEl.innerHTML = storeProducts.map((item) => `
+        <div class="store-item glass">
+          <div>
+            <div class="card-title" style="margin-bottom:3px;">${item.name}</div>
+            <div class="card-body" style="margin-bottom:0;font-size:12px;">${item.desc}</div>
+          </div>
+          <button class="boost-btn" onclick="buyPack(${item.price}, '${item.name}')">${fmt(item.price)}</button>
+        </div>
+      `).join('');
+    }
+
+    function registerView(kind, index) {
+      let item = kind === 'post' ? posts[index] : videos[index];
+      item.views++;
+      stats.views++;
+      creatorBase += 5;
+      poolBase += 2;
+      renderAll();
+      showToast('👁️ +1 Vue comptabilisée (+5 FCFA dès la 1ère vue)');
+    }
+
+    function openComments(kind, index) {
+      activeCommentTarget = { kind, index };
+      renderCommentsModal();
+      document.getElementById('commentsModal').classList.add('open');
+    }
+
+    function renderCommentsModal() {
+      const { kind, index } = activeCommentTarget;
+      const item = kind === 'post' ? posts[index] : videos[index];
+      document.getElementById('commentsModalTitle').textContent = `💬 Commentaires (${item.comments.length})`;
+      const listEl = document.getElementById('commentsList');
+      if (item.comments.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">Aucun commentaire pour l'instant. Sois le 1er à réagir et gagne +10 FCFA !</div>`;
+        return;
+      }
+      listEl.innerHTML = item.comments.map((c, cIdx) => `
+        <div class="comment-item">
+          <div>
+            <div class="comment-meta">${c.user}</div>
+            <div class="comment-text">${c.text}</div>
+          </div>
+          <button class="action-btn ${c.liked ? 'liked' : ''}" onclick="likeComment(${cIdx})">
+            <span>${c.liked ? '❤️' : '♡'}</span><span>${c.likes}</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function likeComment(cIdx) {
+      const { kind, index } = activeCommentTarget;
+      const item = kind === 'post' ? posts[index] : videos[index];
+      const c = item.comments[cIdx];
+      c.liked = !c.liked;
+      c.likes += c.liked ? 1 : -1;
+      if (c.liked) {
+        curatorBase += 5;
+        showToast('❤️ Like sur commentaire (+5 FCFA)');
+      }
+      renderCommentsModal();
+      renderAll();
+    }
+
+    function quickComment(text) {
+      document.getElementById('commentInput').value = text;
+      submitComment();
+    }
+
+    function submitComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const { kind, index } = activeCommentTarget;
+      const item = kind === 'post' ? posts[index] : videos[index];
+      item.comments.unshift({ user: '@vous', text, likes: 0, liked: false });
+      stats.comments++;
+      creatorBase += 15;
+      curatorBase += 10;
+      poolBase += 5;
+      input.value = '';
+      renderCommentsModal();
+      renderAll();
+      showToast('💬 Commentaire publié ! +10 FCFA pour toi • +15 FCFA créateur');
+    }
+
+    function toggleLike(kind, index) {
+      let item = kind === 'post' ? posts[index] : videos[index];
+      item.liked = !item.liked;
+      if (item.liked) {
+        item.likes++;
+        stats.likes++;
+        creatorBase += 12;
+        poolBase += 8;
+        showToast('❤️ Aimé ! +12 FCFA créateur • +8 FCFA au Pool');
+      } else {
+        item.likes--;
+        stats.likes--;
+        creatorBase -= 12;
+        poolBase -= 8;
+      }
+      renderAll();
+    }
+
+    function toggleSave(kind, index) {
+      let item = kind === 'post' ? posts[index] : videos[index];
+      item.saved = !item.saved;
+      if (item.saved) {
+        item.saves++;
+        stats.saves++;
+        creatorBase += 20;
+        poolBase += 15;
+        showToast('🔖 Enregistré (+35 FCFA générés)');
+      } else {
+        item.saves--;
+        stats.saves--;
+        creatorBase -= 20;
+        poolBase -= 15;
+      }
+      renderAll();
+    }
+
+    function shareContent(kind, index) {
+      let item = kind === 'post' ? posts[index] : videos[index];
+      item.shares++;
+      stats.shares++;
+      creatorBase += 40;
+      curatorBase += 20;
+      poolBase += 20;
+      renderAll();
+      showToast('↗️ Partagé ! +40 FCFA Créateur • +20 FCFA Curateur');
+    }
+
+    function boostPost(kind, index) {
+      if (boostsLeft <= 0) {
+        showToast('Plus de boosts ! Recharge dans VibeStore.');
+        switchView('store');
+        return;
+      }
+      boostsLeft--;
+      stats.boosts++;
+      poolBase += 250;
+      curatorBase += 120;
+      creatorBase += 630;
+      if (kind === 'post') posts[index].boosts++;
+      else videos[index].boosts++;
+      renderAll();
+      showToast('🚀 Boost envoyé ! +120 FCFA de gains curateur');
+    }
+
+    function buyPack(price, name) {
+      boostsLeft += 10;
+      poolBase += price;
+      renderAll();
+      showToast(`✅ ${name} activé (+10 Boosts)`);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      const nav = document.getElementById('nav-' + name);
+      if (nav) nav.classList.add('active');
+    }
+
+    function openCreateModal(type) {
+      setPostType(type || 'text');
+      document.getElementById('createModal').classList.add('open');
+    }
+    function openInstallModal() { document.getElementById('installModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setPostType(type) {
+      postType = type;
+      ['text', 'photo', 'video'].forEach(t => document.getElementById('tab-' + t).classList.remove('active'));
+      document.getElementById('tab-' + type).classList.add('active');
+      document.getElementById('mediaPickerWrap').style.display = (type === 'text') ? 'none' : 'block';
+    }
+
+    function publishContent() {
+      const title = document.getElementById('postTitle').value.trim() || 'Nouvelle création VibePool';
+      const body = document.getElementById('postDesc').value.trim() || 'Publié directement depuis mobile.';
+      const fileInput = document.getElementById('mediaFile');
+      const file = fileInput.files && fileInput.files[0];
+      const fileURL = file ? URL.createObjectURL(file) : '';
+
+      if (postType === 'video') {
+        videos.unshift({
+          author: '@vous_createur',
+          title: title,
+          tag: '🎬 Nouvelle Vidéo • x3',
+          views: 1,
+          likes: 0, liked: false,
+          saves: 0, saved: false,
+          shares: 0,
+          boosts: 1,
+          src: fileURL,
+          comments: []
+        });
+        switchView('videos');
+      } else {
+        posts.unshift({
+          type: postType,
+          author: '@vous_createur',
+          title: title,
+          body: body,
+          photo: postType === 'photo' ? (fileURL || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80') : '',
+          mult: 'x3 Nouveau Post',
+          views: 1,
+          likes: 0, liked: false,
+          saves: 0, saved: false,
+          shares: 0,
+          boosts: 1,
+          comments: []
+        });
+        switchView('home');
+      }
+
+      stats.views++;
+      poolBase += 500;
+      creatorBase += 205;
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postDesc').value = '';
+      fileInput.value = '';
+      closeModal('createModal');
+      renderAll();
+      showToast('✨ Publié ! 1ère vue déjà rémunérée (+5 FCFA).');
+    }
+
+    function changeCurrency(val) { currency = val; renderAll(); }
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      document.getElementById('langBtn').textContent = lang.toUpperCase();
+      const dict = {
+        fr: {
+          tagline: 'Payé dès la 1ère vue', installBtn: 'Installer', poolLabel: 'Pool de récompenses actif',
+          zeroThreshold: '✅ 0 abonné requis • Gains dès 1 vue & 1 commentaire',
+          homeTitle: '✨ Accueil & Découvrir (Photos & Écrits)', videoTitle: '🎬 Espace Vidéos & Shorts',
+          addVideoBtn: '+ Vidéo', storeTitle: '🛍️ Boutique VibeStore', accountTitle: '💎 Mon Compte & Gains',
+          creatorBal: 'Gains Créateur', curatorBal: 'Gains Curateur & Avis', perfTitle: '📊 Rémunération dès la 1ère interaction',
+          supportTitle: '🛟 Assistance & Guide VibePool',
+          navHome: 'Découvrir', navVideos: 'Vidéos', navStore: 'VibeStore', navAccount: 'Gains',
+          createTitle: 'Créer sur VibePool', publishBtn: 'Publier maintenant'
+        },
+        en: {
+          tagline: 'Paid from 1st view', installBtn: 'Install App', poolLabel: 'Active Reward Pool',
+          zeroThreshold: '✅ 0 followers needed • Earn from 1st view & comment',
+          homeTitle: '✨ Home & Discover (Photos & Posts)', videoTitle: '🎬 Videos & Shorts Space',
+          addVideoBtn: '+ Video', storeTitle: '🛍️ VibeStore', accountTitle: '💎 Account & Earnings',
+          creatorBal: 'Creator Earnings', curatorBal: 'Curator & Comment Earnings', perfTitle: '📊 Paid from 1st Interaction',
+          supportTitle: '🛟 VibePool Support & Guide',
+          navHome: 'Discover', navVideos: 'Videos', navStore: 'VibeStore', navAccount: 'Earnings',
+          createTitle: 'Create on VibePool', publishBtn: 'Publish Now'
+        }
+      };
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[lang][k]) el.textContent = dict[lang][k];
+      });
     }
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
-    }
-
-    function setLang(lang) {
-      state.lang = lang;
-      document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      renderAll();
-    }
-
-    function setCurrency(curr) {
-      state.currency = curr;
-      renderAll();
-    }
-
-    function openTab(tabName) {
-      state.tab = tabName;
-      ["discover", "trending", "store", "economy", "app"].forEach((t) => {
-        document.getElementById(`sec-${t}`).classList.toggle("hidden", t !== tabName);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (btn) btn.classList.toggle("active", t === tabName);
-      });
-      ["discover", "trending", "store", "app"].forEach((m) => {
-        const mbtn = document.getElementById(`mnav-${m}`);
-        if (mbtn) mbtn.classList.toggle("active", m === tabName);
-      });
-    }
-
-    function publishPost() {
-      const titleEl = document.getElementById("post-title");
-      const bodyEl = document.getElementById("post-body");
-      const title = titleEl.value.trim();
-      const body = bodyEl.value.trim();
-      if (!title || !body) {
-        showToast(state.lang === "fr" ? "Ajoute un titre et un texte avant de publier." : "Add a title and text before publishing.");
-        return;
-      }
-      state.posts.unshift({
-        id: Date.now(),
-        author: "@you_creator",
-        titleFr: title,
-        titleEn: title,
-        bodyFr: body,
-        bodyEn: body,
-        boosts: 1,
-        topBoosted: false
-      });
-      const creatorGain = Math.round(600 * (state.vipActive ? 1.25 : 1));
-      state.walletXaf += creatorGain;
-      state.poolXaf += Math.round(creatorGain * 0.45);
-      state.platformRevenueXaf += Math.round(creatorGain * 0.25);
-      titleEl.value = "";
-      bodyEl.value = "";
-      renderAll();
-      showToast(state.lang === "fr" ? "Publication ajoutée et récompense créateur créditée !" : "Post published and creator reward credited!");
-    }
-
-    function boostPost(id) {
-      if (state.boostsLeft <= 0) {
-        showToast(state.lang === "fr" ? "Plus de boosts disponibles. Visite la Boutique VibeStore !" : "No boosts left. Check VibeStore!");
-        return;
-      }
-      const post = state.posts.find((p) => p.id === id);
-      if (!post) return;
-      state.boostsLeft -= 1;
-      post.boosts += 1;
-      const curatorGain = Math.round(450 * (state.vipActive ? 1.25 : 1));
-      state.walletXaf += curatorGain;
-      state.poolXaf += Math.round(curatorGain * 0.35);
-      renderAll();
-      showToast(state.lang === "fr" ? "Post boosté ! Tu as gagné une part curateur." : "Post boosted! You earned a curator share.");
-    }
-
-    function buyItem(itemId) {
-      const d = I18N[state.lang];
-      const item = d.items.find((i) => i.id === itemId);
-      if (!item) return;
-
-      state.platformRevenueXaf += item.priceXaf;
-      state.poolXaf += Math.round(item.priceXaf * 0.3);
-
-      if (itemId === "pack15") {
-        state.boostsLeft += 15;
-      } else if (itemId === "top24") {
-        if (state.posts.length > 0) {
-          state.posts.forEach((p) => (p.topBoosted = false));
-          state.posts[0].topBoosted = true;
-          state.posts[0].boosts += 10;
-        }
-      } else if (itemId === "vip") {
-        state.vipActive = true;
-      }
-
-      renderAll();
-      showToast(state.lang === "fr" ? `Option activée : ${item.name}` : `Option activated: ${item.name}`);
-    }
-
-    function requestWithdraw() {
-      if (state.walletXaf < 2000) {
-        showToast(state.lang === "fr" ? "Solde insuffisant pour la simulation de retrait." : "Balance too low for withdrawal simulation.");
-        return;
-      }
-      const withdrawn = state.walletXaf;
-      state.walletXaf = 0;
-      renderAll();
-      showToast(
-        state.lang === "fr"
-          ? `Simulation effectuée : ${formatMoney(withdrawn)} retirés.`
-          : `Simulation complete: ${formatMoney(withdrawn)} withdrawn.`
-      );
-    }
-
-    function renderAll() {
-      const d = I18N[state.lang];
-      document.getElementById("t-tagline").textContent = d.tagline;
-      document.getElementById("t-btn-install").textContent = d.btnInstall;
-      document.getElementById("t-pwa-title").textContent = d.pwaTitle;
-      document.getElementById("t-pwa-desc").textContent = d.pwaDesc;
-      document.getElementById("t-pwa-btn").textContent = d.pwaBtn;
-
-      document.getElementById("t-stat-pool").textContent = d.statPool;
-      document.getElementById("t-stat-wallet").textContent = d.statWallet;
-      document.getElementById("t-stat-boosts").textContent = d.statBoosts;
-      document.getElementById("t-stat-platform").textContent = d.statPlatform;
-
-      document.getElementById("stat-pool-val").textContent = formatMoney(state.poolXaf);
-      document.getElementById("stat-wallet-val").textContent = formatMoney(state.walletXaf);
-      document.getElementById("stat-boosts-val").textContent = String(state.boostsLeft);
-      document.getElementById("stat-platform-val").textContent = formatMoney(state.platformRevenueXaf);
-
-      document.getElementById("tab-btn-discover").textContent = d.tabDiscover;
-      document.getElementById("tab-btn-trending").textContent = d.tabTrending;
-      document.getElementById("tab-btn-store").textContent = d.tabStore;
-      document.getElementById("tab-btn-economy").textContent = d.tabEconomy;
-      document.getElementById("tab-btn-app").textContent = d.tabApp;
-
-      document.getElementById("mnav-discover").textContent = d.mnavDiscover;
-      document.getElementById("mnav-trending").textContent = d.mnavTrending;
-      document.getElementById("mnav-store").textContent = d.mnavStore;
-      document.getElementById("mnav-app").textContent = d.mnavApp;
-
-      document.getElementById("t-comp-title").textContent = d.compTitle;
-      document.getElementById("post-title").placeholder = d.titlePh;
-      document.getElementById("post-body").placeholder = d.bodyPh;
-      document.getElementById("t-comp-note").textContent = d.compNote;
-      document.getElementById("t-btn-publish").textContent = d.btnPublish;
-      document.getElementById("t-trend-title").textContent = d.trendTitle;
-      document.getElementById("t-store-title").textContent = d.storeTitle;
-      document.getElementById("t-store-sub").textContent = d.storeSub;
-      document.getElementById("t-econ-title").textContent = d.econTitle;
-      document.getElementById("t-econ-sub").textContent = d.econSub;
-      document.getElementById("t-split-c").textContent = d.splitC;
-      document.getElementById("t-split-cu").textContent = d.splitCu;
-      document.getElementById("t-split-p").textContent = d.splitP;
-      document.getElementById("t-vip-status-label").textContent = d.vipLabel;
-      document.getElementById("vip-status-val").textContent = state.vipActive ? d.vipOn : d.vipOff;
-      document.getElementById("t-btn-withdraw").textContent = d.btnWithdraw;
-      document.getElementById("t-app-title").textContent = d.appTitle;
-      document.getElementById("t-app-sub").textContent = d.appSub;
-      document.getElementById("t-guide-android").innerHTML = d.guideAndroid;
-      document.getElementById("t-guide-ios").innerHTML = d.guideIos;
-      document.getElementById("t-guide-scale-label").textContent = d.guideScaleLabel;
-      document.getElementById("t-guide-scale").textContent = d.guideScale;
-
-      const discoverGrid = document.getElementById("discover-grid");
-      const trendingGrid = document.getElementById("trending-grid");
-
-      const makeCard = (p) => {
-        const title = state.lang === "fr" ? p.titleFr : p.titleEn;
-        const body = state.lang === "fr" ? p.bodyFr : p.bodyEn;
-        return `
-          <article class="post-card ${p.topBoosted ? "boosted-top" : ""}">
-            <div>
-              <div class="post-meta">
-                <span>${p.author}</span>
-                <span class="badge ${p.topBoosted ? "vip" : ""}">${p.topBoosted ? "TOP 24H" : "LIVE POOL"}</span>
-              </div>
-              <div class="post-title">${title}</div>
-              <div class="post-body">${body}</div>
-            </div>
-            <div>
-              <div class="post-metrics" style="margin-bottom:10px;">
-                <span>⚡ ${p.boosts} boosts</span>
-                <span>💎 Pool Share</span>
-              </div>
-              <button class="btn-primary" style="width:100%;" onclick="boostPost(${p.id})">${d.btnBoost}</button>
-            </div>
-          </article>
-        `;
-      };
-
-      discoverGrid.innerHTML = state.posts.map(makeCard).join("");
-      const sorted = [...state.posts].sort((a, b) => b.boosts - a.boosts);
-      trendingGrid.innerHTML = sorted.map(makeCard).join("");
-
-      const storeGrid = document.getElementById("store-grid");
-      storeGrid.innerHTML = d.items.map((item) => `
-        <div class="store-card">
-          <div>
-            <div class="badge ${item.id === "vip" ? "vip" : ""}">${item.id.toUpperCase()}</div>
-            <div class="price-tag">${formatMoney(item.priceXaf)}</div>
-            <div class="post-title">${item.name}</div>
-            <div class="post-body">${item.desc}</div>
-          </div>
-          <button class="btn-purple" onclick="buyItem('${item.id}')">${d.buyBtn}</button>
-        </div>
-      `).join("");
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
     renderAll();
